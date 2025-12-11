@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta GIS Kabupaten Jepara</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🗺️ Peta GIS Kecamatan Kembang</h1>
+            <p class="subtitle">Kabupaten Jepara, Provinsi Jawa Tengah - Sistem Informasi Geografis</p>
+        </header>
+
+        <!-- Profil Desa Section -->
+        <section class="profil-section">
+            <div class="profil-container">
+                <div class="profil-header">
+                    <h2>📋 Profil Kecamatan Kembang</h2>
+                    <p class="profil-subtitle">Informasi Umum Kecamatan Kembang, Kabupaten Jepara</p>
+                </div>
+
+                <div class="profil-grid">
+                    <div class="profil-card">
+                        <div class="card-icon">📍</div>
+                        <h3>Lokasi</h3>
+                        <p><strong>Alamat:</strong> Kecamatan Kembang, Kabupaten Jepara</p>
+                        <p><strong>Provinsi:</strong> Jawa Tengah</p>
+                        <p><strong>Koordinat:</strong> -6.4872° LS, 110.8036° BT</p>
+                    </div>
+
+                    <div class="profil-card">
+                        <div class="card-icon">👥</div>
+                        <h3>Kependudukan</h3>
+                        <p><strong>Jumlah Penduduk:</strong> ~45.000 jiwa</p>
+                        <p><strong>Kepadatan:</strong> ~850 jiwa/km²</p>
+                        <p><strong>Jumlah KK:</strong> ~12.000 Kepala Keluarga</p>
+                    </div>
+
+                    <div class="profil-card">
+                        <div class="card-icon">🏘️</div>
+                        <h3>Wilayah</h3>
+                        <p><strong>Luas Wilayah:</strong> ~53 km²</p>
+                        <p><strong>Jumlah Desa:</strong> 12 Desa</p>
+                        <p><strong>Jumlah Dusun:</strong> 48 Dusun</p>
+                    </div>
+
+                    <div class="profil-card">
+                        <div class="card-icon">🏛️</div>
+                        <h3>Pemerintahan</h3>
+                        <p><strong>Camat:</strong> Drs. Ahmad Hidayat, M.Si</p>
+                        <p><strong>Sekretaris:</strong> Siti Nurhaliza, S.Sos</p>
+                        <p><strong>Alamat Kantor:</strong> Jl. Raya Kembang No. 1</p>
+                    </div>
+
+                    <div class="profil-card">
+                        <div class="card-icon">📚</div>
+                        <h3>Pendidikan</h3>
+                        <p><strong>SD/MI:</strong> 25 Sekolah</p>
+                        <p><strong>SMP/MTs:</strong> 8 Sekolah</p>
+                        <p><strong>SMA/SMK/MA:</strong> 5 Sekolah</p>
+                    </div>
+
+                    <div class="profil-card">
+                        <div class="card-icon">💊</div>
+                        <h3>Kesehatan</h3>
+                        <p><strong>Puskesmas:</strong> 1 Unit</p>
+                        <p><strong>Puskesmas Pembantu:</strong> 3 Unit</p>
+                        <p><strong>Posyandu:</strong> 48 Pos</p>
+                    </div>
+
+                    <div class="profil-card">
+                        <div class="card-icon">🌾</div>
+                        <h3>Perekonomian</h3>
+                        <p><strong>Mata Pencaharian:</strong> Pertanian, Perdagangan, Jasa</p>
+                        <p><strong>Komoditas Utama:</strong> Padi, Jagung, Tembakau</p>
+                        <p><strong>Pasar:</strong> 2 Pasar Tradisional</p>
+                    </div>
+
+                    <div class="profil-card">
+                        <div class="card-icon">🏞️</div>
+                        <h3>Potensi Wisata</h3>
+                        <p><strong>Wisata Alam:</strong> Air Terjun Songgo Langit</p>
+                        <p><strong>Wisata Bukit:</strong> Bukit Kembang</p>
+                        <p><strong>Fasilitas:</strong> Taman Wisata, Lapangan Olahraga</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h2>Layer Peta</h2>
+                    <div class="layer-controls">
+                        <!-- Layer Toggle -->
+                        <div class="layer-group">
+                            <h3>Infrastruktur Dasar</h3>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-jalan" checked>
+                                <span>🛣️ Jalan</span>
+                            </label>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-sungai" checked>
+                                <span>🌊 Sungai</span>
+                            </label>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-perbatasan" checked>
+                                <span>🗺️ Batas Wilayah</span>
+                            </label>
+                        </div>
+
+                        <div class="layer-group">
+                            <h3>Fasilitas Kesehatan</h3>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-rumahsakit">
+                                <span>🏥 Rumah Sakit</span>
+                            </label>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-puskesmas">
+                                <span>💊 Puskesmas</span>
+                            </label>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-puskeswan">
+                                <span>🐾 Puskeswan</span>
+                            </label>
+                        </div>
+
+                        <div class="layer-group">
+                            <h3>Fasilitas Pendidikan</h3>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-pendidikan">
+                                <span>📚 Pendidikan</span>
+                            </label>
+                        </div>
+
+                        <div class="layer-group">
+                            <h3>Fasilitas Pemerintahan</h3>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-pemerintahan">
+                                <span>🏛️ Pemerintahan</span>
+                            </label>
+                        </div>
+
+                        <div class="layer-group">
+                            <h3>Infrastruktur Utilitas</h3>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-listrik">
+                                <span>⚡ Listrik</span>
+                            </label>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-air">
+                                <span>💧 Air Minum</span>
+                            </label>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-telekomunikasi">
+                                <span>📡 Telekomunikasi</span>
+                            </label>
+                        </div>
+
+                        <div class="layer-group">
+                            <h3>Pertanian & Lahan</h3>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-sawah">
+                                <span>🌾 Sawah</span>
+                            </label>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-ladang">
+                                <span>🌱 Ladang</span>
+                            </label>
+                            <label class="layer-item">
+                                <input type="checkbox" id="layer-kebun">
+                                <span>🌳 Kebun</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2>Informasi</h2>
+                    <div class="info-box">
+                        <p><strong>Koordinat:</strong></p>
+                        <p id="coordinates">Klik pada peta</p>
+                        <p><strong>Zoom Level:</strong></p>
+                        <p id="zoom-level">-</p>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h2>Legenda</h2>
+                    <div class="legend">
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #FF6B6B;"></span>
+                            <span>Jalan</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #4ECDC4;"></span>
+                            <span>Sungai</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #4A90E2; border: 2px solid #0066CC;"></span>
+                            <span>Batas Kecamatan Kembang</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: #95E1D3;"></span>
+                            <span>Fasilitas</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Map Container -->
+            <div class="map-container">
+                <div id="map"></div>
+                <div class="map-controls">
+                    <button id="btn-reset" class="btn-control">🔄 Reset View</button>
+                    <button id="btn-fullscreen" class="btn-control">⛶ Fullscreen</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 Peta GIS Kecamatan Kembang, Kabupaten Jepara | Data dari QGIS Project</p>
+        </footer>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>
